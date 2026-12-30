@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Data Review",
+  "version": "1.8.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwJ64es47WLXT0xzmXMgIHHu0W/+oaje9BHcWtsfXAOKQjz2PO+uzkXGaydJW7oXDC6lglo3AwJqiN8bvGruCkNpkrW48/GJ+YXven+P9Yuc9GjnMTzquQYhIa6CPK0ASdu7L0c7gou4r4sF0Z1EtccRMf9DPZNlR6BhGkXTm8dLH0ElO4WiRx16rxZwII5orm+mNuwQCljaWqSDQgPeNn+DAyOfdZdo2hF3Pw1OfiUUI3YnZPM6KxeUnXTw63Pm/Zn5084sh6TUbKAWlGECjTpJ4KHSLDih2eYKQ/Nup997qn9MWMpeZHaOA8bwmZ7Cg1jiNVXNdcFfkOAPqHdFXiwIDAQAB",
+  "description": "Alt+Shift+D 批注，按住 V 讲解，回车保存一条，N 切换浏览和批注，H 精简工具，Esc 退出。Alt+Shift+K 汇总复查。",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "clipboardWrite",
+    "scripting",
+    "unlimitedStorage"
+  ],
+  "action": {
+    "default_title": "Data Review · 在当前网页批注 · Alt+Shift+D"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      }
+    },
+    "board": {
+      "suggested_key": {
+        "default": "Alt+Shift+K"
+      },
+      "description": "打开检查窗口"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; connect-src 'self' http://127.0.0.1:46188"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "review.html"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*",
+        "file:///*"
+      ]
+    }
+  ],
+  "options_page": "board.html"
+}
